@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoneshop PY | Tienda de Tecnología Premium</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Meta tags for SEO -->
+    <meta name="description"
+        content="Phoneshop PY - Tienda moderna de tecnología que ofrece smartphones premium, accesorios, electrónicos y perfumes.">
+</head>
+
+<body>
+    <!-- Top Currency Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span class="currency-text"><i class="fa-solid fa-money-bill-transfer"></i> Cotización del día:</span>
+            <div class="currency-rates">
+                <span class="rate-item"><strong>USD:</strong> <span id="usd-rate">Cargando...</span> Gs.</span>
+                <span class="rate-item"><strong>BRL:</strong> <span id="brl-rate">Cargando...</span> Gs.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Phoneshop PY Logo" class="site-logo">
+            </a>
+
+            <div class="nav-search">
+                <input type="text" id="search-input" placeholder="Buscar productos, marcas...">
+                <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#categories">Categorías</a></li>
+                <li><a href="#catalog">Catálogo</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="currency-selector">
+                    <select id="currency-select" class="currency-dropdown" aria-label="Seleccionar moneda">
+                        <option value="PYG">Gs.</option>
+                        <option value="USD">USD</option>
+                        <option value="BRL">BRL</option>
+                    </select>
+                </div>
+                <button class="cart-btn" id="cart-toggle" aria-label="Abrir carrito">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+                <div class="mobile-menu-toggle" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+            <div class="nav-search mobile">
+                <input type="text" id="mobile-search-input" placeholder="Buscar...">
+                <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="mobile-currency">
+                <label for="mobile-currency-select">Moneda:</label>
+                <select id="mobile-currency-select" class="currency-dropdown">
+                    <option value="PYG">Guaraníes (Gs.)</option>
+                    <option value="USD">Dólares (USD)</option>
+                    <option value="BRL">Reales (BRL)</option>
+                </select>
+            </div>
+            <ul>
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#categories">Categorías</a></li>
+                <li><a href="#catalog">Catálogo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Nuevos Ingresos 2026</span>
+            <h1>Tecnología que <span class="text-gradient">eleva</span> tu experiencia</h1>
+            <p>Smartphones, accesorios y electrónica al mejor precio con servicio premium.</p>
+            <div class="hero-cta">
+                <a href="#catalog" class="btn-primary">Ver Catálogo</a>
+                <a href="https://wa.me/message/J7LPZC3Z56PXA1" target="_blank" class="btn-outline">
+                    <i class="fa-brands fa-whatsapp"></i> Chatear con nosotros
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&q=80&w=1000"
+                alt="Tecnología Premium">
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <section class="categories section-padding" id="categories">
+        <div class="container">
+            <div class="category-grid" id="category-grid">
+                <!-- Hardcoded for layout and visual quality -->
+                <div class="category-card"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(11,11,11,1)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=600');">
+                    <h3>Smartphones</h3>
+                    <a href="#catalog" class="cat-link" data-cat="Smartphones">Ver Productos <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(11,11,11,1)), url('https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=600');">
+                    <h3>Accesorios</h3>
+                    <a href="#catalog" class="cat-link" data-cat="Accesorios">Ver Productos <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(11,11,11,1)), url('https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&q=80&w=600');">
+                    <h3>Electrónica</h3>
+                    <a href="#catalog" class="cat-link" data-cat="Electrónica">Ver Productos <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(11,11,11,1)), url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=600');">
+                    <h3>Perfumes</h3>
+                    <a href="#catalog" class="cat-link" data-cat="Perfumes">Ver Productos <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(11,11,11,1)), url('https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&q=80&w=600');">
+                    <h3>Ofertas Especiales</h3>
+                    <a href="#catalog" class="cat-link" data-cat="Ofertas Especiales">Ver Ofertas <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured section-padding" id="featured">
+        <div class="container">
+            <h2 class="section-title">Productos Destacados</h2>
+            <div class="product-grid" id="featured-grid">
+                <!-- Injected via JS -->
+            </div>
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="#catalog" class="btn-outline">Ver Todos los Productos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog section-padding" id="catalog">
+        <div class="container">
+            <div class="catalog-header">
+                <h2 class="section-title">Catálogo de Productos</h2>
+            </div>
+            <div class="catalog-layout">
+                <aside class="catalog-filters">
+                    <div class="filter-group">
+                        <h3>Categorías</h3>
+                        <ul id="category-filters">
+                            <!-- Injected by JS -->
+                        </ul>
+                    </div>
+                </aside>
+                <div class="catalog-content">
+                    <div class="catalog-controls">
+                        <span id="product-count">0 Productos Encontrados</span>
+                        <div class="sort-control">
+                            <select id="sort-select" class="sort-select">
+                                <option value="featured">Ordenar por Destacados</option>
+                                <option value="price-asc">Precio: Menor a Mayor</option>
+                                <option value="price-desc">Precio: Mayor a Menor</option>
+                                <option value="name-asc">Nombre: A a Z</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="catalog-grid">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Location -->
+    <section class="location section-padding" id="location">
+        <div class="container">
+            <h2 class="section-title">Visita Nuestro Showroom</h2>
+            <div class="location-wrapper">
+                <div class="location-info">
+                    <h3>Casa Central Phoneshop PY</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Av. Mariscal López, Asunción, Paraguay</p>
+                    <p><i class="fa-solid fa-calendar-days"></i> Lunes - Sábado</p>
+                    <p><i class="fa-solid fa-clock"></i> 09:00 AM - 19:00 PM</p>
+                    <p><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/message/J7LPZC3Z56PXA1"
+                            target="_blank" style="color: var(--accent-primary);">Asesor 1</a> | <a
+                            href="https://wa.me/message/WLMGPKURGDB7O1" target="_blank"
+                            style="color: var(--accent-primary);">Asesor 2</a></p>
+                    <div style="margin-top: 20px;">
+                        <a href="https://maps.google.com" target="_blank" class="btn-primary">Cómo Llegar</a>
+                    </div>
+                </div>
+                <div class="location-map">
+                    <!-- Google Maps Iframe Placeholder -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.726284306354!2d-57.5926567!3d-25.297746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945da8b3df98f82f%3A0xeabde8b8f2d57476!2sAsunci%C3%B3n%2C%20Paraguay!5e0!3m2!1sen!2sus!4v1711234567890!5m2!1sen!2sus"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 20px;">
+                    <img src="logo.png" alt="Phoneshop PY Logo" class="site-logo">
+                </a>
+                <p style="color: var(--text-dim);">Tienda premium de tecnología. Elevando tu experiencia digital
+                    con los mejores productos.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#categories">Categorías</a></li>
+                    <li><a href="#catalog">Catálogo de Productos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Atención al Cliente</h4>
+                <ul>
+                    <li><a href="#">Contáctanos</a></li>
+                    <li><a href="#">Política de Envíos</a></li>
+                    <li><a href="#">Cambios y Devoluciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Phoneshop PY. Todos los derechos reservados.</p>
+                <p
+                    style="margin-top: 10px; font-weight: 600; font-size: 0.8rem; letter-spacing: 2px; color: var(--accent-primary);">
+                    DEMO DISEÑADA PARA PHONESHOP</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-container">
+        <div class="whatsapp-options">
+            <a href="https://wa.me/message/J7LPZC3Z56PXA1" target="_blank" class="wa-option">
+                <i class="fa-brands fa-whatsapp"></i> Asesor 1
+            </a>
+            <a href="https://wa.me/message/WLMGPKURGDB7O1" target="_blank" class="wa-option">
+                <i class="fa-brands fa-whatsapp"></i> Asesor 2
+            </a>
+        </div>
+        <div class="whatsapp-float-btn" aria-label="Opciones de WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </div>
+    </div>
+
+    <!-- Overlays -->
+    <!-- Cart Drawer -->
+    <div class="overlay" id="cart-overlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h2>Tu Carrito</h2>
+                <button class="close-btn" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Injected via JS -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 15px;" id="checkout-btn">Finalizar
+                    Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="overlay" id="product-overlay">
+        <div class="product-modal">
+            <button class="close-btn modal-close" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-content" id="modal-content">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- App Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
